@@ -1,32 +1,34 @@
-from django.db import models
-
-# Create your models here.
 import secrets
 from django.contrib.auth.models import User
 from django.db import models
 
+
 class Restaurant(models.Model):
-    ext_id = models.CharField(max_length=40, unique=True)
+    id = models.CharField(primary_key=True, max_length=10)
     name = models.CharField(max_length=200)
     city = models.CharField(max_length=60, db_index=True)
-    cuisine = models.CharField(max_length=200)
-    rating = models.FloatField(default=0)
+    cuisine = models.CharField(max_length=60)
+    description = models.TextField(blank=True)  # untrusted: never send to the AI
     lat = models.FloatField()
     lng = models.FloatField()
-    is_open = models.BooleanField(default=True)
-    description = models.TextField(blank=True)  # untrusted: never send to the AI
+    rating = models.FloatField()
+    open_hours = models.CharField(max_length=20)
+    is_open = models.BooleanField()
+    price_band = models.PositiveSmallIntegerField()
+
 
 class Dish(models.Model):
-    ext_id = models.CharField(max_length=40, unique=True)
+    id = models.CharField(primary_key=True, max_length=10)
     restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE, related_name="dishes")
     name = models.CharField(max_length=200)
-    price = models.PositiveIntegerField()
-    is_veg = models.BooleanField()
-    is_jain = models.BooleanField(default=False)
-    has_egg = models.BooleanField(default=False)
-    spice = models.PositiveSmallIntegerField(default=0)
+    veg_type = models.CharField(max_length=10)  # veg, egg, nonveg
+    jain_friendly = models.BooleanField()
+    spice_level = models.PositiveSmallIntegerField()
     allergens = models.JSONField(default=list)
-    prep_minutes = models.PositiveIntegerField(default=20)
+    price = models.PositiveIntegerField()
+    prep_minutes = models.PositiveIntegerField()
+    rating = models.FloatField()
+
 
 class CartItem(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -36,6 +38,7 @@ class CartItem(models.Model):
     class Meta:
         unique_together = ("user", "dish")
 
+
 class Confirmation(models.Model):
     id = models.CharField(primary_key=True, max_length=64, default=secrets.token_hex)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -44,6 +47,7 @@ class Confirmation(models.Model):
     expires_at = models.DateTimeField()
     used = models.BooleanField(default=False)
     large_asked = models.BooleanField(default=False)
+
 
 class Order(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
