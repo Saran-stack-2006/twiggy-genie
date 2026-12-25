@@ -125,19 +125,35 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
-import os, dj_database_url
+import os
+from urllib.parse import urlparse
+
+import dj_database_url
 from dotenv import load_dotenv
+
 load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.getenv("DEBUG") == "1"
-BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:8000")
-ALLOWED_HOSTS = [BASE_URL.split("//")[1].split(":")[0], "localhost", "127.0.0.1"]
+
+# Render sets RENDER_EXTERNAL_HOSTNAME itself, so BASE_URL is only needed for other hosts
+_render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+BASE_URL = (os.getenv("BASE_URL")
+            or (f"https://{_render_host}" if _render_host else "http://127.0.0.1:8000")).rstrip("/")
+ALLOWED_HOSTS = [urlparse(BASE_URL).hostname, "localhost", "127.0.0.1"]
 CSRF_TRUSTED_ORIGINS = [BASE_URL]
+
 INSTALLED_APPS += ["accounts", "commerce", "genie"]
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
-DATABASES = {"default": dj_database_url.config(default="sqlite:///db.sqlite3")}
+TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
+DATABASES = {"default": dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
 STATIC_ROOT = BASE_DIR / "staticfiles"
 LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
+
+if not DEBUG:  # running on the internet behind Render's https proxy
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 LOGOUT_REDIRECT_URL = "/"
