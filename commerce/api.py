@@ -92,7 +92,7 @@ def cart(request, user):
 @api("POST")
 def cart_items(request, user):
     data = body(request)
-    services.set_item(user, str(data.get("dish_id", "")), data.get("quantity"))
+    services.add_item(user, str(data.get("dish_id", "")), data.get("quantity"), data.get("replace") is True)
     return JsonResponse(cart_dict(user))
 
 

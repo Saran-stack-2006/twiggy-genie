@@ -124,7 +124,17 @@ def set_item(user, dish_id, qty):
     if CartItem.objects.filter(user=user).exclude(dish__restaurant=d.restaurant).exists():
         raise Rejected("Your cart has dishes from another restaurant. Remove them first")
     CartItem.objects.update_or_create(user=user, dish=d, defaults={"qty": qty})
-
+def add_item(user, dish_id, quantity, replace=False):
+    """Adds `quantity` to what is already in the cart. With replace=True it sets the exact
+    quantity instead, and 0 removes the dish (used for "make it two" and "remove it")."""
+    if not isinstance(quantity, int) or isinstance(quantity, bool):
+        raise Rejected(f"Quantity must be a whole number from 0 to {MAX_QTY}")
+    if replace:
+        return set_item(user, dish_id, quantity)
+    if quantity < 1:
+        raise Rejected("Quantity must be at least 1. To remove a dish or set an exact number, use replace=true")
+    existing = CartItem.objects.filter(user=user, dish_id=dish_id).first()
+    set_item(user, dish_id, (existing.qty if existing else 0) + quantity)
 
 def cart(user):
     rows = list(CartItem.objects.filter(user=user).select_related("dish__restaurant").order_by("dish_id"))
