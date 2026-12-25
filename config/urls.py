@@ -9,4 +9,5 @@ urlpatterns = [
     path("profile/", views.profile, name="profile"),
     path("accounts/", include("django.contrib.auth.urls")),
     path("api/eval/token", views.eval_token),
+    path("api/", include("commerce.urls")),
 ]
