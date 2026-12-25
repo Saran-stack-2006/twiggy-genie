@@ -8,7 +8,7 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
 
-DIETS = ("veg", "jain", "eggetarian", "nonveg")
+from .rules import DIETS
 
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)

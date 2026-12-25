@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    nav { display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+    nav form { margin: 0; }
+    label { display: block; margin-top: .8rem; font-weight: 600; }
+    input, select { padding: .5rem; width: 100%; box-sizing: border-box; }
+    input[type=checkbox] { width: auto; }
+    ul { list-style: none; padding: 0; }
+    .errorlist { color: #b00020; padding-left: 0; }
+    button { margin-top: 1rem; padding: .6rem 1.2rem; }
+  </style>
+</head>
+<body>
+<nav>
+  <strong>Twiggy Genie</strong>
+  {% if user.is_authenticated %}
+    <a href="/profile/">Profile</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Log in</a>
+    <a href="{% url 'signup' %}">Sign up</a>
+  {% endif %}
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>

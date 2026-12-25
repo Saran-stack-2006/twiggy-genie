@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sign up</h1>
+<form method="post">{% csrf_token %}
+  {{ user_form.as_p }}
+  <h2>Your food profile</h2>
+  {{ profile_form.as_p }}
+  <button>Create account</button>
+</form>
+{% endblock %}

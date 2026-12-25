@@ -139,3 +139,5 @@ MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 DATABASES = {"default": dj_database_url.config(default="sqlite:///db.sqlite3")}
 STATIC_ROOT = BASE_DIR / "staticfiles"
 LOGIN_REDIRECT_URL = "/"
+TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
+LOGOUT_REDIRECT_URL = "/"

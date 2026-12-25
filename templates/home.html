@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order food by chatting</h1>
+{% if user.is_authenticated %}<p>Hello, {{ user.username }}. Chat is coming in a later step.</p>
+{% else %}<p>Sign up to get started.</p>{% endif %}
+{% endblock %}
