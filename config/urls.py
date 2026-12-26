@@ -12,4 +12,5 @@ urlpatterns = [
     path("accounts/", include("django.contrib.auth.urls")),
     path("api/eval/token", views.eval_token),
     path("api/", include("commerce.urls")),
+    path("", include("genie.urls")),
 ]

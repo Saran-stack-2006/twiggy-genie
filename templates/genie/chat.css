@@ -1,0 +1,28 @@
+:root { --bg: #fafafa; --fg: #1d1d1f; --card: #fff; --line: #e2e2e6; --accent: #e8590c; --mute: #6b6b76; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141416; --fg: #f1f1f3; --card: #1e1e22; --line: #34343b; --accent: #ff8a4c; --mute: #9d9da8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+header { display: flex; gap: 1rem; align-items: center; padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
+header a { color: var(--accent); }
+.grow { flex: 1; }
+main { display: grid; grid-template-columns: 1fr 300px; gap: 1rem; padding: 1rem; max-width: 1100px; margin: 0 auto; }
+#chat, aside { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+#log { height: 62vh; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
+#log p, #log pre { margin: 0; padding: .6rem .8rem; border-radius: 10px; white-space: pre-wrap; font: inherit; max-width: 90%; }
+.bot { background: var(--bg); border: 1px solid var(--line); }
+.me { background: var(--accent); color: #fff; align-self: flex-end; }
+.tool { font: 12px ui-monospace, monospace !important; color: var(--mute); background: none; padding: 0 .4rem !important; }
+.tool.bad { color: #d92d20; }
+.preview { background: var(--bg); border: 2px solid var(--accent); border-radius: 10px; padding: .8rem; max-width: 90%; }
+.preview pre { padding: 0 !important; background: none; }
+.preview .actions { display: flex; gap: .5rem; margin-top: .6rem; }
+form { display: flex; gap: .5rem; margin-top: .8rem; }
+input { flex: 1; padding: .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+button { padding: .6rem 1rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost { background: none; color: var(--fg); border: 1px solid var(--line); }
+button:disabled { opacity: .5; cursor: wait; }
+aside h2 { font-size: 1rem; margin: 0 0 .5rem; }
+aside div { margin-bottom: 1.2rem; white-space: pre-line; color: var(--mute); }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } #log { height: 50vh; } }

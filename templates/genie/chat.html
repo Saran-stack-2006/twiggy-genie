@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genie · Twiggy</title>
+  <link rel="stylesheet" href="{% static 'genie/chat.css' %}">
+</head>
+<body>
+<header>
+  <strong>Twiggy Genie</strong>
+  <span class="grow"></span>
+  <a href="/profile/">Profile</a>
+  <button id="reset" type="button">New chat</button>
+</header>
+<main>
+  <section id="chat">
+    <div id="log" aria-live="polite">
+      <p class="bot">Hi! Tell me what you feel like eating, for example “something spicy under ₹300, no peanuts”.</p>
+    </div>
+    <form id="form" autocomplete="off">{% csrf_token %}
+      <input id="text" placeholder="Type a message" maxlength="1000" required>
+      <button id="send">Send</button>
+    </form>
+  </section>
+  <aside>
+    <h2>Your cart</h2>
+    <div id="cart">Empty</div>
+    <h2>Order status</h2>
+    <div id="orders">No order yet</div>
+  </aside>
+</main>
+<script src="{% static 'genie/chat.js' %}"></script>
+</body>
+</html>
