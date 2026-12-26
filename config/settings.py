@@ -177,3 +177,7 @@ if not DEBUG:  # running on the internet behind Render's https proxy
     CSRF_COOKIE_SECURE = True
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 LOGOUT_REDIRECT_URL = "/"
+
+# Genie calls the MCP server of this same app. 127.0.0.1 avoids going out to the internet and back.
+MCP_INTERNAL_URL = os.getenv("MCP_INTERNAL_URL") or f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp"
+
