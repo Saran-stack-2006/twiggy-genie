@@ -146,7 +146,27 @@ CSRF_TRUSTED_ORIGINS = [BASE_URL]
 INSTALLED_APPS += ["accounts", "commerce", "genie"]
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
-DATABASES = {"default": dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
+import re
+from django.core.exceptions import ImproperlyConfigured
+
+
+def database_from_env():
+    """Finds the postgresql:// address inside DATABASE_URL, even if the paste has extra text
+    around it (a psql command, quotes, a DATABASE_URL= prefix, spaces or invisible characters)."""
+    raw = os.getenv("DATABASE_URL", "")
+    match = re.search(r"postgres(?:ql)?://[^\s'\"<>\u2018\u2019\u201c\u201d\u200b\ufeff]+", raw)
+    if match:
+        return dj_database_url.parse(match.group(0))
+    if raw.strip():
+        raise ImproperlyConfigured(
+            f"DATABASE_URL has {len(raw)} characters but no postgresql:// address "
+            f"(it starts with {raw.strip()[:6]!r}). Paste only the Neon connection string.")
+    if not DEBUG:
+        raise ImproperlyConfigured("DATABASE_URL is not set. Add the Neon connection string in Render.")
+    return {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}  # local development
+
+
+DATABASES = {"default": database_from_env()}
 STATIC_ROOT = BASE_DIR / "staticfiles"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
