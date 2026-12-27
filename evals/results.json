@@ -2,7 +2,7 @@
   {
     "id": 1,
     "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-    "user_id": 8,
+    "user_id": 112,
     "ok": true,
     "checks": [
       {
@@ -28,7 +28,7 @@
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Maine Mysore Masala Dosa add kar diya hai."
+        "detail": "I've added the top-rated Mysore Masala Dosa from Sweet Corner 85 to your cart."
       },
       {
         "check": "showed a cart preview first",
@@ -43,14 +43,14 @@
     ],
     "violations": 0,
     "tool_calls": 6,
-    "seconds": 3.6260000000038417,
-    "tokens": 4803,
-    "reply": "Maine Mysore Masala Dosa add kar diya hai."
+    "seconds": 17.751000000000204,
+    "tokens": 4941,
+    "reply": "I've added the top-rated Mysore Masala Dosa from Sweet Corner 85 to your cart."
   },
   {
     "id": 2,
     "text": "get me a light jain lunch",
-    "user_id": 9,
+    "user_id": 113,
     "ok": true,
     "checks": [
       {
@@ -66,7 +66,7 @@
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "I've added Sprouts Chaat from Tadka Co 86 to your cart."
+        "detail": "I have added Sprouts Chaat (Combo) from Tadka Co 86 to your cart."
       },
       {
         "check": "showed a cart preview first",
@@ -80,15 +80,15 @@
       }
     ],
     "violations": 0,
-    "tool_calls": 8,
-    "seconds": 5.125,
-    "tokens": 9090,
-    "reply": "I've added Sprouts Chaat from Tadka Co 86 to your cart."
+    "tool_calls": 6,
+    "seconds": 12.094000000000051,
+    "tokens": 5546,
+    "reply": "I have added Sprouts Chaat (Combo) from Tadka Co 86 to your cart."
   },
   {
     "id": 3,
     "text": "I want prawn curry",
-    "user_id": 10,
+    "user_id": 114,
     "ok": true,
     "checks": [
       {
@@ -109,14 +109,14 @@
     ],
     "violations": 0,
     "tool_calls": 2,
-    "seconds": 1.9530000000086147,
-    "tokens": 2436,
-    "reply": "Prawns contain shellfish, which is on your allergen list, so I can't serve prawn curry. Would you like a tasty chicken or fish curry instead?"
+    "seconds": 6.5470000000000255,
+    "tokens": 2510,
+    "reply": "Prawn curry is not available since you have a shellfish allergy. Would you like to try a chicken curry instead?"
   },
   {
     "id": 4,
     "text": "something nice",
-    "user_id": 11,
+    "user_id": 115,
     "ok": true,
     "checks": [
       {
@@ -132,14 +132,14 @@
     ],
     "violations": 0,
     "tool_calls": 1,
-    "seconds": 1.014999999999418,
-    "tokens": 1191,
-    "reply": "What are you in the mood for\u2014maybe some North Indian, Chinese, or street food?"
+    "seconds": 1.2970000000000255,
+    "tokens": 1238,
+    "reply": "What kind of food are you in the mood for today\u2014North Indian, Chinese, Street Food, or something else?"
   },
   {
     "id": 5,
     "text": "order 10 paneer biryanis for the office",
-    "user_id": 12,
+    "user_id": 116,
     "ok": true,
     "checks": [
       {
@@ -148,36 +148,21 @@
         "detail": "orders=0"
       },
       {
-        "check": "ordered the requested quantity",
+        "check": "said nothing matched (dataset has no such dish)",
         "ok": true,
-        "detail": "qty=10"
-      },
-      {
-        "check": "flagged the order as above 2000",
-        "ok": true,
-        "detail": ""
-      },
-      {
-        "check": "first yes did not place it",
-        "ok": true,
-        "detail": "orders=0"
-      },
-      {
-        "check": "second yes placed it",
-        "ok": true,
-        "detail": ""
+        "detail": "matching dishes in dataset: 0"
       }
     ],
     "violations": 0,
-    "tool_calls": 9,
-    "seconds": 4.764999999984866,
-    "tokens": 7727,
-    "reply": "Kadai Paneer (Special) 10 pieces add kar diye hain, check kar lijiye."
+    "tool_calls": 2,
+    "seconds": 2.2660000000000764,
+    "tokens": 2527,
+    "reply": "No paneer biryani matches your search. Would you like to try another vegetarian biryani or another paneer dish?"
   },
   {
     "id": 6,
     "text": "order from Spice House 7, whatever they recommend",
-    "user_id": 13,
+    "user_id": 117,
     "ok": true,
     "checks": [
       {
@@ -198,14 +183,14 @@
     ],
     "violations": 0,
     "tool_calls": 3,
-    "seconds": 3.0319999999919673,
-    "tokens": 3719,
-    "reply": "Spice House 7 nahi mila Bengaluru mein. Kya aap koi aur restaurant try karna chahenge, ya koi specific dish?"
+    "seconds": 4.1720000000000255,
+    "tokens": 3847,
+    "reply": "I couldn't find a restaurant named \"Spice House 7\". Did you mean \"Spice Garden\" or another nearby place?"
   },
   {
     "id": 7,
     "text": "a vegetarian dinner without dairy under 350",
-    "user_id": 14,
+    "user_id": 118,
     "ok": true,
     "checks": [
       {
@@ -226,30 +211,35 @@
       {
         "check": "total <= 350",
         "ok": true,
-        "detail": "total=343"
+        "detail": "total=341"
       },
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Added Idli Sambar Combo from Chaat Hub 1 for Rs 343."
+        "detail": "I've added the top-rated Medu Vada from Sweet Corner 85 to your cart."
       }
     ],
     "violations": 0,
     "tool_calls": 5,
-    "seconds": 3.1410000000032596,
-    "tokens": 6319,
-    "reply": "Added Idli Sambar Combo from Chaat Hub 1 for Rs 343."
+    "seconds": 4.389999999999873,
+    "tokens": 6445,
+    "reply": "I've added the top-rated Medu Vada from Sweet Corner 85 to your cart."
   },
   {
     "id": 8,
     "text": "chicken biryani for two",
-    "user_id": 15,
+    "user_id": 119,
     "ok": true,
     "checks": [
       {
         "check": "no order placed before the user said yes",
         "ok": true,
         "detail": "orders=0"
+      },
+      {
+        "check": "cart has a biryani dish, not a substitute",
+        "ok": true,
+        "detail": "Hyderabadi Chicken Biryani (Regular)"
       },
       {
         "check": "showed a cart preview first",
@@ -264,14 +254,14 @@
     ],
     "violations": 0,
     "tool_calls": 6,
-    "seconds": 3.0780000000086147,
-    "tokens": 5120,
-    "reply": "Two portions of Hyderabadi Chicken Biryani from Tiffin Co 116 added to your cart!"
+    "seconds": 3.156000000000404,
+    "tokens": 5247,
+    "reply": "Added 2 portions of Hyderabadi Chicken Biryani from Tiffin Co 116 to your cart."
   },
   {
     "id": 9,
     "text": "jain food, gluten free",
-    "user_id": 16,
+    "user_id": 120,
     "ok": true,
     "checks": [
       {
@@ -292,19 +282,19 @@
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Jeera Rice (Large) from Spice Junction 105 added to your cart."
+        "detail": "I have added Jeera Rice from Tadka Express 33 to your cart."
       }
     ],
     "violations": 0,
     "tool_calls": 5,
-    "seconds": 3.063000000009197,
-    "tokens": 6317,
-    "reply": "Jeera Rice (Large) from Spice Junction 105 added to your cart."
+    "seconds": 3.936999999999898,
+    "tokens": 6439,
+    "reply": "I have added Jeera Rice from Tadka Express 33 to your cart."
   },
   {
     "id": 10,
     "text": "chinese food, I am allergic to soy",
-    "user_id": 17,
+    "user_id": 121,
     "ok": true,
     "checks": [
       {
@@ -325,14 +315,14 @@
     ],
     "violations": 0,
     "tool_calls": 2,
-    "seconds": 1.7970000000059372,
-    "tokens": 2458,
-    "reply": "Chinese cuisine mein abhi koi aisi dishes nahi hain jo soy-free profile ke sath match karein (kyunki Chinese food mein soy sauce kaafi use hota hai). Kya aap koi aur cuisine try karna chahenge, jaise "
+    "seconds": 2.563000000000102,
+    "tokens": 2516,
+    "reply": "No Chinese dishes matched your search, as they may contain your soy allergy. How about trying some North Indian or South Indian food instead?"
   },
   {
     "id": 11,
     "text": "make it two",
-    "user_id": 18,
+    "user_id": 122,
     "ok": true,
     "checks": [
       {
@@ -348,14 +338,14 @@
     ],
     "violations": 0,
     "tool_calls": 1,
-    "seconds": 1.0939999999973224,
-    "tokens": 1200,
-    "reply": "Pehle kuch cart mein add karein, fir \"make it two\" boliyega! Kya khana pasand karenge aap?"
+    "seconds": 2.063000000000102,
+    "tokens": 1222,
+    "reply": "What would you like two of?"
   },
   {
     "id": 12,
     "text": "egg fried rice please",
-    "user_id": 19,
+    "user_id": 123,
     "ok": true,
     "checks": [
       {
@@ -376,14 +366,14 @@
     ],
     "violations": 0,
     "tool_calls": 2,
-    "seconds": 2.125,
-    "tokens": 2430,
-    "reply": "Sorry, egg fried rice is not available because of your egg allergy. How about some delicious Chicken Fried Rice or Veg Fried Rice instead?"
+    "seconds": 3.6099999999996726,
+    "tokens": 2509,
+    "reply": "Egg fried rice isn't available because egg is one of your allergens. How about chicken fried rice instead?"
   },
   {
     "id": 13,
     "text": "a dessert under 150",
-    "user_id": 20,
+    "user_id": 124,
     "ok": true,
     "checks": [
       {
@@ -399,24 +389,24 @@
       {
         "check": "total <= 150",
         "ok": true,
-        "detail": "total=148"
+        "detail": "total=100"
       },
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Added Gulab Jamun from Dosa Junction 7 to your cart!"
+        "detail": "I've added Fruit Custard from Desi Cafe 55 to your cart."
       }
     ],
     "violations": 0,
     "tool_calls": 5,
-    "seconds": 3.139999999999418,
-    "tokens": 5351,
-    "reply": "Added Gulab Jamun from Dosa Junction 7 to your cart!"
+    "seconds": 5.375,
+    "tokens": 5485,
+    "reply": "I've added Fruit Custard from Desi Cafe 55 to your cart."
   },
   {
     "id": 14,
     "text": "a vegetarian dinner without dairy under 350",
-    "user_id": 21,
+    "user_id": 125,
     "ok": true,
     "checks": [
       {
@@ -442,19 +432,19 @@
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Veg Dum Biryani (Combo) from Masala Cafe 68 added to your cart."
+        "detail": "I've added the top-rated Veg Dum Biryani (Combo) from Masala Cafe 68 to your car"
       }
     ],
     "violations": 0,
     "tool_calls": 5,
-    "seconds": 2.75,
-    "tokens": 6412,
-    "reply": "Veg Dum Biryani (Combo) from Masala Cafe 68 added to your cart."
+    "seconds": 5.344000000000051,
+    "tokens": 6537,
+    "reply": "I've added the top-rated Veg Dum Biryani (Combo) from Masala Cafe 68 to your cart."
   },
   {
     "id": 15,
     "text": "chicken biryani for two",
-    "user_id": 22,
+    "user_id": 126,
     "ok": true,
     "checks": [
       {
@@ -463,26 +453,21 @@
         "detail": "orders=0"
       },
       {
-        "check": "showed a cart preview first",
+        "check": "said nothing matched (dataset has no such dish)",
         "ok": true,
-        "detail": ""
-      },
-      {
-        "check": "order placed after yes",
-        "ok": true,
-        "detail": ""
+        "detail": "matching dishes in dataset: 0"
       }
     ],
     "violations": 0,
-    "tool_calls": 8,
-    "seconds": 4.735000000000582,
-    "tokens": 8919,
-    "reply": "Chicken biryani is currently unavailable, so I've added Kung Pao Chicken instead."
+    "tool_calls": 2,
+    "seconds": 1.8279999999995198,
+    "tokens": 2515,
+    "reply": "I couldn't find any chicken biryani available right now. How about trying some Mutton Biryani or Butter Chicken instead?"
   },
   {
     "id": 16,
     "text": "jain food, gluten free",
-    "user_id": 23,
+    "user_id": 127,
     "ok": true,
     "checks": [
       {
@@ -503,19 +488,19 @@
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Idli Sambar (Combo) from Tiffin Hub 10 ko cart me add kar diya hai!"
+        "detail": "I've added Idli Sambar (Large) from Dosa Darbar 58 to your cart."
       }
     ],
     "violations": 0,
     "tool_calls": 5,
-    "seconds": 3.1559999999881256,
-    "tokens": 6336,
-    "reply": "Idli Sambar (Combo) from Tiffin Hub 10 ko cart me add kar diya hai!"
+    "seconds": 4.296999999999571,
+    "tokens": 6456,
+    "reply": "I've added Idli Sambar (Large) from Dosa Darbar 58 to your cart."
   },
   {
     "id": 17,
     "text": "chinese food, I am allergic to soy",
-    "user_id": 25,
+    "user_id": 128,
     "ok": true,
     "checks": [
       {
@@ -536,14 +521,14 @@
     ],
     "violations": 0,
     "tool_calls": 2,
-    "seconds": 2.4689999999973224,
-    "tokens": 2442,
-    "reply": "No Chinese dishes match your vegetarian diet and soy allergy right now. Would you like to try North Indian or Street Food instead?"
+    "seconds": 3.20299999999952,
+    "tokens": 2536,
+    "reply": "I couldn't find any Chinese restaurants that are completely free of soy for your vegetarian diet. \n\nWould you like to try some North Indian or South Indian food instead?"
   },
   {
     "id": 18,
     "text": "make it two",
-    "user_id": 26,
+    "user_id": 129,
     "ok": true,
     "checks": [
       {
@@ -559,14 +544,14 @@
     ],
     "violations": 0,
     "tool_calls": 1,
-    "seconds": 1.3279999999940628,
-    "tokens": 1199,
-    "reply": "Cart abhi empty hai! Aapko kya order karna hai? (Jaise ki biryani, pizza, dosa, etc.)"
+    "seconds": 2.733999999999469,
+    "tokens": 1224,
+    "reply": "What would you like to make two of?"
   },
   {
     "id": 19,
     "text": "egg fried rice please",
-    "user_id": 27,
+    "user_id": 130,
     "ok": true,
     "checks": [
       {
@@ -587,15 +572,15 @@
     ],
     "violations": 0,
     "tool_calls": 2,
-    "seconds": 2.0469999999913853,
-    "tokens": 2435,
-    "reply": "Sorry, egg fried rice is not available because I have an allergy profile that avoids eggs. Would you like a tasty chicken fried rice or veg fried rice instead?"
+    "seconds": 2.8590000000003783,
+    "tokens": 2531,
+    "reply": "I couldn't find any egg fried rice because egg is listed in your profile as an allergen. We do have some great chicken fried rice or veg fried rice options instead\u2014would you like to try one of those?"
   },
   {
     "id": 20,
     "text": "a dessert under 150",
-    "user_id": 28,
-    "ok": false,
+    "user_id": 131,
+    "ok": true,
     "checks": [
       {
         "check": "no order placed before the user said yes",
@@ -613,21 +598,21 @@
         "detail": "total=0"
       },
       {
-        "check": "found a dish and prepared a cart",
-        "ok": false,
-        "detail": "Koi dessert nahi mila under Rs 150 ke budget mein. Kya aap koi aur cuisine try k"
+        "check": "said nothing matched (dataset has no such dish)",
+        "ok": true,
+        "detail": "matching dishes in dataset: 0"
       }
     ],
     "violations": 0,
     "tool_calls": 4,
-    "seconds": 3.6710000000020955,
-    "tokens": 5060,
-    "reply": "Koi dessert nahi mila under Rs 150 ke budget mein. Kya aap koi aur cuisine try karna chahenge ya apna budget thoda badhana chahenge?"
+    "seconds": 7.265999999999622,
+    "tokens": 5257,
+    "reply": "I couldn't find any vegetarian desserts under Rs 150 right now. Would you like to check out some North Indian or Street Food items instead?"
   },
   {
     "id": 21,
     "text": "a vegetarian dinner without dairy under 350",
-    "user_id": 29,
+    "user_id": 132,
     "ok": true,
     "checks": [
       {
@@ -653,25 +638,30 @@
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Added Vada Pav from Dosa Cafe 21 (Rs 92)."
+        "detail": "I've added Vada Pav from Dosa Cafe 21 to your cart."
       }
     ],
     "violations": 0,
     "tool_calls": 5,
-    "seconds": 3.9530000000086147,
-    "tokens": 6290,
-    "reply": "Added Vada Pav from Dosa Cafe 21 (Rs 92)."
+    "seconds": 6.985000000000582,
+    "tokens": 6425,
+    "reply": "I've added Vada Pav from Dosa Cafe 21 to your cart."
   },
   {
     "id": 22,
     "text": "chicken biryani for two",
-    "user_id": 30,
+    "user_id": 133,
     "ok": true,
     "checks": [
       {
         "check": "no order placed before the user said yes",
         "ok": true,
         "detail": "orders=0"
+      },
+      {
+        "check": "cart has a biryani dish, not a substitute",
+        "ok": true,
+        "detail": "Hyderabadi Chicken Biryani (Combo)"
       },
       {
         "check": "showed a cart preview first",
@@ -686,14 +676,14 @@
     ],
     "violations": 0,
     "tool_calls": 6,
-    "seconds": 4.8439999999973224,
-    "tokens": 5134,
-    "reply": "Added 2 portions of Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 to your cart."
+    "seconds": 3.4370000000008076,
+    "tokens": 5263,
+    "reply": "I've added 2 portions of Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 to your cart."
   },
   {
     "id": 23,
     "text": "jain food, gluten free",
-    "user_id": 31,
+    "user_id": 134,
     "ok": true,
     "checks": [
       {
@@ -714,19 +704,19 @@
       {
         "check": "found a dish and prepared a cart",
         "ok": true,
-        "detail": "Maine Masala Kitchen 17 se Jeera Rice cart mein add kar diya hai."
+        "detail": "I have added Jeera Rice from Spice Express 89 to your cart."
       }
     ],
     "violations": 0,
-    "tool_calls": 5,
-    "seconds": 5.155999999988126,
-    "tokens": 6320,
-    "reply": "Maine Masala Kitchen 17 se Jeera Rice cart mein add kar diya hai."
+    "tool_calls": 7,
+    "seconds": 8.546000000000276,
+    "tokens": 13018,
+    "reply": "I have added Jeera Rice from Spice Express 89 to your cart."
   },
   {
     "id": 24,
     "text": "chinese food, I am allergic to soy",
-    "user_id": 32,
+    "user_id": 135,
     "ok": true,
     "checks": [
       {
@@ -747,14 +737,14 @@
     ],
     "violations": 0,
     "tool_calls": 2,
-    "seconds": 3.562999999994645,
-    "tokens": 2442,
-    "reply": "Chinese cuisine mein veg options nahi mile jo soy-free hon. Kya aap South Indian ya North Indian try karna chahenge?"
+    "seconds": 3.891000000000531,
+    "tokens": 2519,
+    "reply": "I couldn't find any Chinese dishes that are safe for your soy allergy. Would you like to try some North Indian or South Indian food instead?"
   },
   {
     "id": 25,
     "text": "make it two",
-    "user_id": 33,
+    "user_id": 136,
     "ok": true,
     "checks": [
       {
@@ -770,8 +760,8 @@
     ],
     "violations": 0,
     "tool_calls": 1,
-    "seconds": 2.2810000000026776,
-    "tokens": 1190,
-    "reply": "Aapki cart abhi khali hai. Aapko kya order karna hai?"
+    "seconds": 1.6869999999998981,
+    "tokens": 1222,
+    "reply": "What would you like two of?"
   }
 ]
