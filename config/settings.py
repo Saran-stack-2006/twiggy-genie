@@ -163,7 +163,8 @@ def database_from_env():
             f"(it starts with {raw.strip()[:6]!r}). Paste only the Neon connection string.")
     if not DEBUG:
         raise ImproperlyConfigured("DATABASE_URL is not set. Add the Neon connection string in Render.")
-    return {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}  # local development
+    return {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3",
+            "OPTIONS": {"timeout": 20}}  # local development  # local development
 
 
 DATABASES = {"default": database_from_env()}
